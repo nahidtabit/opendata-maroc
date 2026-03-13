@@ -1,0 +1,112 @@
+{% extends 'opendata_maroc/base.html' %}
+
+{% block titre %}Datasets - OpenData Maroc{% endblock %}
+
+{% block style %}
+<style>
+  .filtre-box {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+  .filtre-box label { font-weight: bold; }
+  .filtre-box select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  .filtre-box button {
+    padding: 8px 18px;
+    background: #c0392b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .filtre-box a { color: #c0392b; text-decoration: none; font-size: 14px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: #2c3e50;
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+  }
+  td { padding: 9px 12px; border-bottom: 1px solid #eee; }
+  tr:nth-child(even) { background: #fafafa; }
+  tr:hover { background: #fef5f5; }
+
+  .tableau-box {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  .lien { color: #c0392b; text-decoration: none; font-weight: bold; }
+</style>
+{% endblock %}
+
+{% block contenu %}
+<div class="conteneur">
+
+  <div class="titre-section">📁 Datasets — 12 Regions du Maroc</div>
+
+  <!-- FILTRE -->
+  <div class="filtre-box">
+    <label>🔍 Filtrer :</label>
+    <form method="GET" style="display:flex; gap:10px; align-items:center;">
+      <select name="region">
+        <option value="">-- Toutes les regions --</option>
+        {% for r in toutes_regions %}
+          <option value="{{ r.region }}" {% if r.region == filtre %}selected{% endif %}>
+            {{ r.region }}
+          </option>
+        {% endfor %}
+      </select>
+      <button type="submit">Filtrer</button>
+    </form>
+    {% if filtre %}<a href="/datasets/">✖ Effacer</a>{% endif %}
+  </div>
+
+  <!-- TABLEAU -->
+  <div class="tableau-box">
+    <table>
+      <thead>
+        <tr>
+          <th>Region</th>
+          <th>Population 2024</th>
+          <th>Alphabetisation (%)</th>
+          <th>Scolarisation (%)</th>
+          <th>PIB (Mrd DH)</th>
+          <th>PIB/Hab (DH)</th>
+          <th>Chomage (%)</th>
+          <th>Detail</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in regions %}
+        <tr>
+          <td><strong>{{ r.region }}</strong></td>
+          <td>{{ r.population_2024 }}</td>
+          <td>{{ r.taux_alphabetisation }} %</td>
+          <td>{{ r.taux_scolarisation }} %</td>
+          <td>{{ r.pib_milliards }}</td>
+          <td>{{ r.pib_habitant }}</td>
+          <td>{{ r.taux_chomage }} %</td>
+          <td><a class="lien" href="/region/{{ r.region }}/">👁 Voir</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends 'opendata_maroc/base.html' %}
+
+{% block titre %}Comparaison - OpenData Maroc{% endblock %}
+
+{% block style %}
+<style>
+  .grille {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  .graphique-box {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  .graphique-box h3 {
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+  }
+</style>
+{% endblock %}
+
+{% block contenu %}
+<div class="conteneur">
+
+  <div class="titre-section">📊 Comparaison Regionale — Graphiques</div>
+
+  <div class="grille">
+
+    <div class="graphique-box">
+      <h3>👥 Population par region (2024)</h3>
+      <canvas id="graphPop"></canvas>
+    </div>
+
+    <div class="graphique-box">
+      <h3>💰 PIB regional (Milliards DH)</h3>
+      <canvas id="graphPib"></canvas>
+    </div>
+
+    <div class="graphique-box">
+      <h3>📚 Taux d'alphabetisation (%)</h3>
+      <canvas id="graphAlphab"></canvas>
+    </div>
+
+    <div class="graphique-box">
+      <h3>📉 Taux de chomage (%)</h3>
+      <canvas id="graphChomage"></canvas>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const noms       = {{ noms_json|safe }};
+  const population = {{ population_json|safe }};
+  const pib        = {{ pib_json|safe }};
+  const alphab     = {{ alphab_json|safe }};
+  const chomage    = {{ chomage_json|safe }};
+
+  const options = {
+    indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: { x: { beginAtZero: true } }
+  };
+
+  new Chart(document.getElementById('graphPop'), {
+    type: 'bar',
+    data: { labels: noms, datasets: [{ data: population, backgroundColor: '#c0392b' }] },
+    options: options
+  });
+
+  new Chart(document.getElementById('graphPib'), {
+    type: 'bar',
+    data: { labels: noms, datasets: [{ data: pib, backgroundColor: '#27ae60' }] },
+    options: options
+  });
+
+  new Chart(document.getElementById('graphAlphab'), {
+    type: 'bar',
+    data: { labels: noms, datasets: [{ data: alphab, backgroundColor: '#2980b9' }] },
+    options: options
+  });
+
+  new Chart(document.getElementById('graphChomage'), {
+    type: 'bar',
+    data: { labels: noms, datasets: [{ data: chomage, backgroundColor: '#f39c12' }] },
+    options: options
+  });
+</script>
+
+{% endblock %}

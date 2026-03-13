@@ -1,0 +1,95 @@
+{% extends 'opendata_maroc/base.html' %}
+
+{% block titre %}{{ region.region }} - OpenData Maroc{% endblock %}
+
+{% block style %}
+<style>
+  .carte {
+    background: white;
+    border-radius: 10px;
+    max-width: 700px;
+    margin: 0 auto;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+  }
+  .carte-titre {
+    background: #2c3e50;
+    color: white;
+    padding: 15px 20px;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  .carte-corps { padding: 25px; }
+  .categorie { margin-bottom: 20px; }
+  .categorie h3 {
+    color: #c0392b;
+    font-size: 15px;
+    border-bottom: 2px solid #c0392b;
+    padding-bottom: 5px;
+    margin-bottom: 12px;
+  }
+  .ligne {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+  }
+  .ligne span:last-child { font-weight: bold; color: #2c3e50; }
+  .retour {
+    display: inline-block;
+    margin-top: 20px;
+    color: #c0392b;
+    text-decoration: none;
+    font-weight: bold;
+  }
+</style>
+{% endblock %}
+
+{% block contenu %}
+<div class="conteneur">
+  <div class="carte">
+    <div class="carte-titre">📋 {{ region.region }}</div>
+    <div class="carte-corps">
+
+      <div class="categorie">
+        <h3>👥 Demographie</h3>
+        <div class="ligne">
+          <span>Population (2024)</span>
+          <span>{{ region.population_2024 }} habitants</span>
+        </div>
+      </div>
+
+      <div class="categorie">
+        <h3>📚 Education</h3>
+        <div class="ligne">
+          <span>Taux d'alphabetisation</span>
+          <span>{{ region.taux_alphabetisation }} %</span>
+        </div>
+        <div class="ligne">
+          <span>Taux de scolarisation (6-11 ans)</span>
+          <span>{{ region.taux_scolarisation }} %</span>
+        </div>
+      </div>
+
+      <div class="categorie">
+        <h3>💰 Economie</h3>
+        <div class="ligne">
+          <span>PIB regional</span>
+          <span>{{ region.pib_milliards }} Milliards DH</span>
+        </div>
+        <div class="ligne">
+          <span>PIB par habitant</span>
+          <span>{{ region.pib_habitant }} DH</span>
+        </div>
+        <div class="ligne">
+          <span>Taux de chomage</span>
+          <span>{{ region.taux_chomage }} %</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <a class="retour" href="/datasets/">← Retour a la liste</a>
+</div>
+{% endblock %}

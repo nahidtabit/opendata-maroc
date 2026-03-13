@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block titre %}OpenData Maroc{% endblock %}</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; background: #f4f6f9; color: #333; }
+
+    header {
+      background: #c0392b;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header .logo { font-size: 20px; font-weight: bold; text-decoration: none; color: white; }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 4px;
+    }
+    nav a:hover { background: rgba(255,255,255,0.2); }
+
+    .conteneur { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+
+    .titre-section {
+      font-size: 20px;
+      font-weight: bold;
+      color: #2c3e50;
+      border-bottom: 3px solid #c0392b;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #888;
+      font-size: 12px;
+      margin-top: 40px;
+      border-top: 1px solid #ddd;
+    }
+  </style>
+  {% block style %}{% endblock %}
+</head>
+<body>
+
+<header>
+  <a class="logo" href="/">🇲🇦 OpenData Maroc</a>
+  <nav>
+    <a href="/">🏠 Accueil</a>
+    <a href="/datasets/">📁 Datasets</a>
+    <a href="/comparaison/">📊 Comparaison</a>
+  </nav>
+</header>
+
+{% block contenu %}{% endblock %}
+
+<footer>
+  Sources : data.gov.ma | www.hcp.ma | RGPH 2024
+</footer>
+
+</body>
+</html>
